@@ -1,6 +1,6 @@
-import { test } from 'uvu';
-import assert from 'uvu/assert';
-import * as piecemeal from '../src';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import * as piecemeal from './mod.ts';
 
 test('usage', async () => {
 	async function* get_data() {
@@ -13,7 +13,7 @@ test('usage', async () => {
 
 	await piecemeal.generate(get_data(), '-', parts.push.bind(parts));
 
-	assert.equal(parts, [
+	assert.deepEqual(parts, [
 		'---',
 		'\r\ncontent-type: text/plain\r\n\r\na\r\n---',
 		'\r\ncontent-type: text/plain\r\n\r\nb\r\n---',
@@ -28,7 +28,7 @@ test('payloads', async () => {
 		yield 'text';
 		yield {
 			data: 'custom-data',
-			headers: { 'x-test-header': 'value' },
+			headers: { 'x-test-header': 'value' } satisfies piecemeal.Dict<string>,
 		};
 	}
 
@@ -37,7 +37,7 @@ test('payloads', async () => {
 	await piecemeal.generate(get_data(), '-', parts.push.bind(parts));
 
 	// Validates that first is json, then, text then custom
-	assert.equal(parts, [
+	assert.deepEqual(parts, [
 		'---',
 		'\r\ncontent-type: application/json;charset=utf-8\r\n\r\n{"foo":"bar"}\r\n---',
 		'\r\ncontent-type: text/plain\r\n\r\ntext\r\n---',
@@ -58,7 +58,7 @@ test('sync iterable', async () => {
 
 	await piecemeal.generate(get_data(), '-', parts.push.bind(parts));
 
-	assert.equal(parts, [
+	assert.deepEqual(parts, [
 		'---',
 		'\r\ncontent-type: text/plain\r\n\r\n1\r\n---',
 		'\r\ncontent-type: text/plain\r\n\r\n2\r\n---',
@@ -78,7 +78,7 @@ test('options~boundary', async () => {
 
 	await piecemeal.generate(get_data(), 'BOUNDARY', parts.push.bind(parts));
 
-	assert.equal(parts, [
+	assert.deepEqual(parts, [
 		'--BOUNDARY',
 		'\r\ncontent-type: text/plain\r\n\r\na\r\n--BOUNDARY',
 		'\r\ncontent-type: text/plain\r\n\r\nb\r\n--BOUNDARY',
@@ -86,5 +86,3 @@ test('options~boundary', async () => {
 		'--\r\n',
 	]);
 });
-
-test.run();

@@ -1,19 +1,19 @@
-node_modules
 .DS_Store
-*-lock.json
-*.lock
-*.log
-
-/coverage
-/.nyc_output
-
-# Editors
-*.iml
-/.idea
-/.vscode
-
-# Code
-/piecemeal
-/node
-/worker
-/message
+node_modules
+/.publish
+/index.js
+/index.cjs
+/index.d.ts
+/index.d.cts
+/node.js
+/node.cjs
+/node.d.ts
+/node.d.cts
+/worker.js
+/worker.cjs
+/worker.d.ts
+/worker.d.cts
+/message.js
+/message.cjs
+/message.d.ts
+/message.d.cts

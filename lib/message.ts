@@ -1,4 +1,4 @@
-import type { Payload, Headers } from 'piecemeal';
+import type { Payload, Headers } from './mod.ts';
 
 /**
  * A helper method to create the right payload to flush headers and body in an
@@ -12,4 +12,8 @@ import type { Payload, Headers } from 'piecemeal';
  * }
  * ```
  */
-export function raw<T extends any>(data: T, headers?: Headers): Payload<T>;
+/*#__INLINE__*/
+export const raw = <T extends any>(data: T, headers: Headers = {}): Payload<T> => ({
+	data,
+	headers,
+});

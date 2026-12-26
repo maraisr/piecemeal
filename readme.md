@@ -42,7 +42,7 @@ npm add piecemeal
 #### _Workers_
 
 ```ts
-import * as Piecemeal from 'piecemeal/worker';
+import * as Piecemeal from 'piecemeal';
 
 // Some sort of data access
 // ~> here we read from KV, but can be anything
@@ -74,7 +74,7 @@ const handler = (request, env, context) => {
 ```ts
 import { createServer } from 'node:http';
 
-import * as Piecemeal from 'piecemeal/node';
+import * as Piecemeal from 'piecemeal';
 
 // An example of some method to retreive some database data
 async function* get_data() {
@@ -100,27 +100,33 @@ createServer((req, res) => {
 
 ## 🔎 API
 
-#### Module: [`piecemeal/worker`](./src/worker.ts)
+#### Module: `piecemeal`
+
+`stream` uses `piecemeal/worker` for the `workerd`, `worker` and `browser` conditions,
+`piecemeal/node` for `node`, and `piecemeal/worker` otherwise. Use the explicit subpaths
+below to select an adapter regardless of the environment.
+
+TypeScript's `bundler` resolution defaults to the worker types. For Node.js bundles,
+add `"customConditions": ["node"]` to `compilerOptions` or import `piecemeal/node`.
+
+Both adapters also export [`generate`](./lib/mod.ts) for custom runtimes.
+
+#### Module: [`piecemeal/worker`](./lib/worker.ts)
 
 The main module used by [Cloudflare Workers](https://workers.cloudflare.com/) — or any
 [Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API).
 
 > Example over at [/examples/workers](/examples/workers)
 
-#### Module: [`piecemeal/node`](./src/node.ts)
+#### Module: [`piecemeal/node`](./lib/node.ts)
 
 The main module used for a `node` runtime and plugs directly into `node:http` modules.
 
 > Example over at [/examples/polka](/examples/polka)
 
-#### Module: [`piecemeal/message`](./src/message.ts)
+#### Module: [`piecemeal/message`](./lib/message.ts)
 
 A module used to construct messages. Messages are the partial _bits-of-data_ flushed in increments.
-
-#### Module: [`piecemeal`](./src/index.ts)
-
-A main module one can use to build out custom runtimes — exposes all the building blocks to `generate` a stream
-supplying the Iterable and a write method.
 
 ## 🙊 Caveats
 

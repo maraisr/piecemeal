@@ -1,12 +1,13 @@
 {
-  "extends": "@marais/tsconfig",
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "piecemeal": ["src/index.d.ts"],
-      "piecemeal/*": ["src/*.d.ts"]
-    }
-  },
-  "include": ["src", "test"],
-  "exclude": ["node_modules"]
+	"extends": "@marais/tsconfig",
+	"compilerOptions": {
+		"allowJs": false,
+		"checkJs": false,
+		"declaration": true,
+		"isolatedDeclarations": true,
+		"allowImportingTsExtensions": true,
+		"erasableSyntaxOnly": true,
+		"types": ["node"]
+	},
+	"include": ["lib/**/*.ts", "tsdown.config.ts"]
 }

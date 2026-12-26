@@ -1,66 +1,112 @@
 {
-  "name": "piecemeal",
-  "version": "0.1.0",
-  "description": "Effortless incrementally deliver your data",
-  "keywords": [
-    "serviceworker",
-    "incremental",
-    "cloudflare",
-    "framework",
-    "multipart",
-    "delivery",
-    "workers",
-    "worker"
-  ],
-  "repository": "maraisr/piecemeal",
-  "license": "MIT",
-  "author": "Marais Rossouw <me@marais.dev> (https://marais.io)",
-  "sideEffects": false,
-  "exports": {
-    ".": {
-      "import": "./piecemeal/index.mjs",
-      "require": "./piecemeal/index.js"
-    },
-    "./node": {
-      "import": "./node/index.mjs",
-      "require": "./node/index.js"
-    },
-    "./worker": {
-      "import": "./worker/index.mjs"
-    },
-    "./message": {
-      "import": "./message/index.mjs",
-      "require": "./message/index.js"
-    },
-    "./package.json": "./package.json"
-  },
-  "main": "./index.js",
-  "module": "./index.mjs",
-  "types": "./index.d.ts",
-  "files": [
-    "piecemeal",
-    "node",
-    "worker",
-    "message"
-  ],
-  "scripts": {
-    "build": "bundt --minify",
-    "format": "prettier  --write --list-different \"{*,src/*,examples/**/*,.github/**/*,test/*}.+(ts|json|yml|md)\"",
-    "test": "uvu src \".test.ts$\" -r tsm",
-    "typecheck": "tsc --noEmit"
-  },
-  "prettier": "@marais/prettier",
-  "devDependencies": {
-    "@marais/prettier": "0.0.4",
-    "@marais/tsconfig": "0.0.4",
-    "@types/node": "24.0.15",
-    "bundt": "2.0.0-next.5",
-    "prettier": "3.6.2",
-    "tsm": "2.3.0",
-    "typescript": "5.8.3",
-    "uvu": "0.5.4"
-  },
-  "volta": {
-    "node": "24.4.1"
-  }
+	"name": "piecemeal",
+	"version": "0.1.0",
+	"description": "Effortless incrementally deliver your data",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/maraisr/piecemeal.git"
+	},
+	"license": "MIT",
+	"author": "Marais Rossouw <me@marais.dev> (https://marais.io)",
+	"type": "module",
+	"packageManager": "pnpm@12.31.0",
+	"scripts": {
+		"build": "tsdown",
+		"test": "node --test",
+		"typecheck": "tsc",
+		"fmt": "tidy up lib .github *.config.ts *.json",
+		"check": "tsc && tidy check lib .github *.config.ts *.json"
+	},
+	"keywords": [
+		"serviceworker",
+		"incremental",
+		"cloudflare",
+		"framework",
+		"multipart",
+		"delivery",
+		"workers",
+		"worker"
+	],
+	"sideEffects": false,
+	"files": [
+		"index.js",
+		"index.cjs",
+		"index.d.ts",
+		"index.d.cts",
+		"node.js",
+		"node.cjs",
+		"node.d.ts",
+		"node.d.cts",
+		"worker.js",
+		"worker.cjs",
+		"worker.d.ts",
+		"worker.d.cts",
+		"message.js",
+		"message.cjs",
+		"message.d.ts",
+		"message.d.cts",
+		"license",
+		"readme.md"
+	],
+	"main": "./node.cjs",
+	"module": "./worker.js",
+	"types": "./node.d.cts",
+	"exports": {
+		".": {
+			"import": {
+				"workerd": "./worker.js",
+				"worker": "./worker.js",
+				"browser": "./worker.js",
+				"node": "./node.js",
+				"default": "./worker.js"
+			},
+			"require": {
+				"workerd": "./worker.cjs",
+				"worker": "./worker.cjs",
+				"browser": "./worker.cjs",
+				"node": "./node.cjs",
+				"default": "./worker.cjs"
+			},
+			"default": "./worker.js"
+		},
+		"./node": {
+			"import": {
+				"types": "./node.d.ts",
+				"default": "./node.js"
+			},
+			"require": {
+				"types": "./node.d.cts",
+				"default": "./node.cjs"
+			}
+		},
+		"./worker": {
+			"import": {
+				"types": "./worker.d.ts",
+				"default": "./worker.js"
+			},
+			"require": {
+				"types": "./worker.d.cts",
+				"default": "./worker.cjs"
+			}
+		},
+		"./message": {
+			"import": {
+				"types": "./message.d.ts",
+				"default": "./message.js"
+			},
+			"require": {
+				"types": "./message.d.cts",
+				"default": "./message.cjs"
+			}
+		},
+		"./package.json": "./package.json"
+	},
+	"devDependencies": {
+		"@marais/tsconfig": "0.0.5",
+		"@types/node": "24.19.1",
+		"clean-publish": "7.1.0",
+		"tidy": "gh-release:lukeed/tidy@2.2.3",
+		"tsdown": "0.23.0",
+		"typescript": "7.0.2"
+	}
 }

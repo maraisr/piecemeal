@@ -1,4 +1,10 @@
-import type { Options } from 'piecemeal';
+import type { Options } from './mod.ts';
+import { generate } from './mod.ts';
+
+export * from './mod.ts';
+
+const Encoder = new TextEncoder();
+const asUTF8 = (input: string) => Encoder.encode(input);
 
 /**
  * Streams an iterable to a {@link Response} for service workers, and works
@@ -43,9 +49,33 @@ import type { Options } from 'piecemeal';
  */
 export function stream<T extends any>(
 	data: AsyncIterableIterator<T> | IterableIterator<T>,
-	responseInit?: ResponseInit,
-	options?: Options,
+	responseInit: ResponseInit = {},
+	options: Options = {},
 ): {
 	response: Response;
 	pipe(): Promise<void>;
-};
+} {
+	const { readable, writable } = new TransformStream();
+
+	const boundary = options.boundary || '-';
+
+	responseInit.headers = {
+		...(responseInit?.headers || {}),
+		connection: 'keep-alive',
+		'content-type': `multipart/mixed;boundary="${boundary}"`,
+		'transfer-encoding': 'chunked',
+	};
+
+	async function pipe() {
+		const writer = writable.getWriter();
+
+		await generate(data, boundary, (data: string) => writer.write(asUTF8(data)));
+
+		return writer.close();
+	}
+
+	return {
+		response: new Response(readable, responseInit),
+		pipe,
+	};
+}
